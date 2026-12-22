@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "voronoi",
+  "name": "Voronoi Patterns",
+  "kind": "plugin",
+  "version": "1.0.0",
+  "licence": "MIT",
+  "min_app_version": "0.68.0",
+  "summary": "Shape converter for 3D printing: turns figures, meshes and solids into organic Voronoi parts. 20 styles, live preview, loads STL and OBJ.",
+  "description": "README.md",
+  "category": "generators",
+  "tags": [
+    "voronoi",
+    "3d-printing",
+    "mesh",
+    "stl",
+    "converter",
+    "organic",
+    "art",
+    "sculpture",
+    "lampshade",
+    "pattern"
+  ],
+  "permissions": [
+    "commands:file",
+    "commands:plugin",
+    "files:read",
+    "files:write"
+  ],
+  "files": [
+    {
+      "asset": "voronoi-1.0.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "docs/cover.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/styles.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/before-after.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/live-preview.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/floor.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/protected-area.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/faces.png",
+      "role": "image"
+    }
+  ]
+}

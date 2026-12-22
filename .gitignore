@@ -1,0 +1,7 @@
+/target/
+/out/
+__pycache__/
+package/voronoi/voronoi.wasm
+package/voronoi/plugin.json
+package/voronoi/README.md
+package/voronoi/LICENSE

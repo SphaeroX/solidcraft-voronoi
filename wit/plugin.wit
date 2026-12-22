@@ -1,0 +1,52 @@
+package craft:plugin@0.2.0;
+
+interface types {
+  type json = string;
+  record command-failure { command: string, reason: string }
+  record field-failure { field: string, reason: string }
+  variant plugin-error {
+    permission-denied(string),
+    command-failed(command-failure),
+    limit-exceeded(string),
+    invalid-manifest(field-failure),
+    invalid-input(field-failure),
+    trap(string),
+    cancelled,
+    unsupported(string),
+  }
+}
+interface commands {
+  use types.{json, plugin-error};
+  run: func(command: string, args: json) -> result<json, plugin-error>;
+}
+interface control {
+  progress: func(fraction: f32, message: string);
+  cancelled: func() -> bool;
+}
+interface files {
+  use types.{plugin-error};
+  write-file: func(folder: string, path: string, data: list<u8>) -> result<_, plugin-error>;
+  read-file: func(folder: string, path: string) -> result<list<u8>, plugin-error>;
+}
+interface folders {
+  use types.{plugin-error};
+  read: func(grant: string, path: string, offset: u64, len: u32) -> result<list<u8>, plugin-error>;
+  size: func(grant: string, path: string) -> result<option<u64>, plugin-error>;
+}
+interface forms {
+  use types.{json, plugin-error};
+  open: func(entry: string, params: json) -> result<_, plugin-error>;
+}
+interface entry {
+  use types.{json, plugin-error};
+  execute: func(entry: string, params: json) -> result<json, plugin-error>;
+}
+world voronoi {
+  import types;
+  import commands;
+  import control;
+  import files;
+  import folders;
+  import forms;
+  export entry;
+}
