@@ -31,7 +31,7 @@ Dialogs in **English and German**: every command is on the ribbon once in each l
 
 1. Make an empty folder and call it `meshes`. The plugin keeps the meshes it builds there.
 2. In SolidCraft, open **File ▸ Plugins…** and install the plugin from the Workshop, or click **Install plugin…** and
-   pick `voronoi-<version>.zip` from the [latest release](../../releases/latest).
+   pick `voronoi-<version>.zip` from the [latest release](https://github.com/SphaeroX/solidcraft-voronoi/releases/latest).
 3. Next to **meshes**, click **Browse…** and pick your folder, then approve.
 
 **Why a folder?** A finished mesh is too big for a plugin to hand straight to SolidCraft, so it goes through this
